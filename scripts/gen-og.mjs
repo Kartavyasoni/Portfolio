@@ -44,7 +44,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
       <div class="name">Kartavya Soni</div>
     </div>
     <div>
-      <div class="kicker">Data Scientist · AI &amp; ML</div>
+      <div class="kicker">Data Scientist · Claims, Fraud &amp; Risk Modeling</div>
       <h1>Transforming Raw Data into <span class="grad">Production-Ready Intelligence</span></h1>
     </div>
     <div class="foot">

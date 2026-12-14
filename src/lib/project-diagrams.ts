@@ -6,23 +6,29 @@
  * All diagrams are authored against a 0 0 400 180 viewBox.
  */
 
-// document -> chunks -> vector store -> ranked passages -> cited answer
+// filing -> section chunks -> {vector store, full-text index}
+//   -> reciprocal rank fusion -> ranked passages -> cited answer
 const filingQa = `
-  <rect x="24" y="58" width="46" height="62" rx="6" stroke-width="1.5"/>
-  <path d="M34 74h26M34 86h26M34 98h16" stroke-width="1.5" opacity=".7"/>
-  <path class="schematic-dash" d="M76 89h30" stroke-width="1.5" stroke-dasharray="4 6"/>
-  <rect x="110" y="60" width="42" height="16" rx="4" stroke-width="1.5"/>
-  <rect x="110" y="81" width="42" height="16" rx="4" stroke-width="1.5" opacity=".8"/>
-  <rect x="110" y="102" width="42" height="16" rx="4" stroke-width="1.5" opacity=".6"/>
-  <path class="schematic-dash" d="M158 89h26" stroke-width="1.5" stroke-dasharray="4 6"/>
-  <ellipse cx="212" cy="66" rx="24" ry="8" stroke-width="1.5"/>
-  <path d="M188 66v46c0 4.4 10.7 8 24 8s24-3.6 24-8V66" stroke-width="1.5"/>
-  <path class="schematic-dash" d="M242 89h28" stroke-width="1.5" stroke-dasharray="4 6"/>
-  <rect x="274" y="62" width="54" height="10" rx="3" stroke-width="1.5"/>
-  <rect x="274" y="80" width="44" height="10" rx="3" stroke-width="1.5" opacity=".75"/>
-  <rect x="274" y="98" width="34" height="10" rx="3" stroke-width="1.5" opacity=".5"/>
-  <path class="schematic-dash" d="M334 89h20" stroke-width="1.5" stroke-dasharray="4 6"/>
-  <circle cx="366" cy="89" r="7" fill="currentColor"/>
+  <rect x="18" y="60" width="40" height="58" rx="6" stroke-width="1.5"/>
+  <path d="M27 75h22M27 86h22M27 97h14" stroke-width="1.5" opacity=".7"/>
+  <path class="schematic-dash" d="M62 89h20" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <rect x="86" y="66" width="34" height="12" rx="3" stroke-width="1.5"/>
+  <rect x="86" y="83" width="34" height="12" rx="3" stroke-width="1.5" opacity=".8"/>
+  <rect x="86" y="100" width="34" height="12" rx="3" stroke-width="1.5" opacity=".6"/>
+  <path class="schematic-dash" d="M124 89c14 0 14-31 30-31M124 89c14 0 14 31 30 31" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <ellipse cx="176" cy="46" rx="18" ry="6" stroke-width="1.5"/>
+  <path d="M158 46v22c0 3.3 8.1 6 18 6s18-2.7 18-6V46" stroke-width="1.5"/>
+  <rect x="158" y="106" width="36" height="28" rx="4" stroke-width="1.5"/>
+  <path d="M165 114h22M165 120h16M165 126h20" stroke-width="1.4" opacity=".7"/>
+  <path class="schematic-dash" d="M198 58c16 0 16 31 30 31M198 120c16 0 16-31 30-31" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="237" cy="89" r="9" stroke-width="1.5"/>
+  <path d="M232.5 89h9M237 84.5v9" stroke-width="1.5"/>
+  <path class="schematic-dash" d="M250 89h20" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <rect x="274" y="70" width="50" height="10" rx="3" stroke-width="1.5"/>
+  <rect x="274" y="84" width="40" height="10" rx="3" stroke-width="1.5" opacity=".75"/>
+  <rect x="274" y="98" width="30" height="10" rx="3" stroke-width="1.5" opacity=".5"/>
+  <path class="schematic-dash" d="M330 89h22" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="364" cy="89" r="7" fill="currentColor"/>
 `;
 
 // indicator clusters -> trend line with dashed forecast

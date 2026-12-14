@@ -1,29 +1,33 @@
 ---
 title: 'FilingQA: RAG Analyst for SEC Filings'
-description: A retrieval-augmented research assistant that answers questions about SEC 10-K filings with citation-grounded answers backed by semantic search over EDGAR documents.
+description: A retrieval-augmented research assistant that answers questions about SEC 10-K filings with citation-backed answers, using hybrid vector and full-text search over EDGAR documents.
 category: AI
-tags: [rag, llm, semantic-search, nlp]
-techStack: [FastAPI, pgvector, Claude API, Sentence Transformers, SEC EDGAR, PostgreSQL]
+tags: [rag, llm, hybrid-search, nlp]
+techStack: [Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, Gemini API, SEC EDGAR]
 problem: >
   Analysts need fast, trustworthy answers from dense SEC 10-K filings, but LLMs
-  hallucinate and keyword search returns noise. Every answer has to be grounded
-  in the actual filing text, with citations an analyst can verify.
+  hallucinate, and exact figures and boilerplate language are easy for semantic
+  search alone to miss. Every answer has to be grounded in the actual filing
+  text, with citations an analyst can verify.
 solution: >
-  A RAG assistant that ingests 10-K filings from SEC EDGAR, segments them by
-  section into searchable chunks, retrieves the most relevant passages via
-  semantic search, and generates citation-grounded answers with the Claude API
-  under controlled prompts that require every response to cite retrieved text.
+  A RAG assistant that pulls 10-K filings directly from SEC EDGAR, segments them
+  by section into ~3,200 searchable chunks across 10 large-cap issuers, and
+  combines pgvector semantic search with PostgreSQL full-text search via
+  reciprocal rank fusion. FastAPI serves the ranked passages and
+  citation-backed answers generated with the Gemini API, and every answer must
+  cite retrieved filing text.
 architecture: >
-  SEC EDGAR ingestion → section-aware chunking of 10-K filings → Sentence
-  Transformer embeddings stored in pgvector → semantic retrieval with ranked
-  passages exposed through FastAPI endpoints → Claude API answer generation with
-  controlled, citation-requiring prompts → a 100-question evaluation harness
-  scoring hit-rate@5, retrieval relevance, citation coverage, and faithfulness.
+  SEC EDGAR ingestion → section-aware chunking into ~3,200 chunks across 10
+  large-cap issuers → Sentence Transformer embeddings in pgvector alongside a
+  PostgreSQL full-text index → reciprocal rank fusion of both rankings → ranked
+  passages exposed through FastAPI → Gemini API answers required to cite
+  retrieved filing text → a 100-question evaluation, including 15 unanswerable
+  controls, scoring hit-rate@5, relevance, citation coverage, and faithfulness.
 results:
-  - Grounded every answer in retrieved filing passages, cutting unsupported interpretations
-  - Served ranked passages through FastAPI for responsive analyst Q&A and downstream apps
-  - Built a 100-question evaluation set for hit-rate@5, relevance, citation coverage, and faithfulness
-  - Section-aware chunking of 10-K filings for precise, searchable financial content
+  - Indexed ~3,200 searchable chunks from 10-K filings across 10 large-cap issuers
+  - Fused vector and full-text search via reciprocal rank fusion to improve recall for numeric and boilerplate passages
+  - Required every answer to cite retrieved filing text, reducing unsupported interpretations
+  - Tested on 100 questions, including 15 unanswerable controls, for hit-rate@5, relevance, citation coverage, and faithfulness
 github: https://github.com/Kartavyasoni
 featured: true
 order: 1
@@ -39,22 +43,29 @@ analyst could *trust*, not just a chatbot that sounds confident.
 
 ## Retrieval before generation
 
-The hard part of RAG isn't the model — it's the retrieval. FilingQA ingests
-10-K filings from **SEC EDGAR**, segments each document **by section**, and
-embeds the chunks with **Sentence Transformers** into **pgvector**. Semantic
-search then surfaces the passages most relevant to a question, which FastAPI
-serves as ranked results for both the assistant and downstream applications.
+The hard part of RAG isn't the model — it's the retrieval. FilingQA pulls 10-K
+filings directly from **SEC EDGAR** and segments each document **by section**,
+indexing **~3,200 searchable chunks across 10 large-cap issuers**.
+
+## Hybrid search, fused
+
+Semantic search alone can miss exact figures and standard boilerplate wording,
+so every query runs two ways: **pgvector** similarity over **Sentence
+Transformers** embeddings, and **PostgreSQL full-text search**. **Reciprocal
+rank fusion** merges the two rankings into one, improving recall for numeric and
+boilerplate passages.
 
 ## Grounded, citation-first answers
 
-Answers are generated with the **Claude API** under controlled prompts that
-require every response to reference retrieved filing passages. By forcing the
-model to cite, unsupported interpretations drop sharply — the system says "here's
-what the filing states," not "here's what I think."
+Answers are generated with the **Gemini API**, and each one is required to cite
+retrieved filing text. Forcing citations reduces unsupported interpretations —
+the system says "here's what the filing states," not "here's what I think."
+**FastAPI** exposes both the ranked passages and the citation-backed answers.
 
 ## Measured, not vibes
 
-Before releasing it for portfolio demonstration, I built a **100-question
-evaluation set** measuring **hit-rate@5**, retrieval relevance, citation
-coverage, and answer faithfulness — so quality is a number I can point to, not a
-gut feeling.
+Before release, I tested retrieval and answer quality with **100 questions,
+including 15 unanswerable controls** — questions the filings can't answer, which
+check that the system doesn't invent a response. The evaluation measured
+**hit-rate@5**, relevance, citation coverage, and answer faithfulness, so quality
+is a number I can point to, not a gut feeling.

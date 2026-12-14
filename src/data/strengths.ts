@@ -13,7 +13,7 @@ export type Metric = {
 
 export const metrics: Metric[] = [
   { value: 3, suffix: '+', label: 'Years in data science' },
-  { value: 150, suffix: 'K+', label: 'Claims scored per month' },
+  { value: 12, suffix: '%', label: 'Claims-routing recall lift over rules' },
   { value: 16, suffix: '%', label: 'Fraud recall lift over baseline' },
   { value: 3.96, decimals: 2, label: 'Master’s GPA' },
 ];

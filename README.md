@@ -1,6 +1,7 @@
 # Kartavya Soni — Portfolio
 
-A premium, Sci-Fi-AI-lab portfolio for a Data Engineer / AI-ML practitioner.
+A premium, Sci-Fi-AI-lab portfolio for a Data Scientist working on claims, fraud,
+and risk modeling, machine learning, and Generative AI.
 Built with **Astro 6**, **React 19 islands**, **Tailwind 4**, **Three.js / R3F**,
 **GSAP**, and **Resend** — deployed on **Vercel**.
 
@@ -51,6 +52,9 @@ configured the same way in the Vercel dashboard):
 - **Home + About data** — `src/data/` (expertise, strengths, timeline, skills,
   certifications).
 - **Theme tokens** — `src/styles/global.css` (`:root` = dark, `[data-theme=light]`).
+- **Resume** — replace `public/Kartavya_Soni_Resume.pdf`, keeping the filename
+  (the navbar button links to it via `site.resume`). The resume's "More Info"
+  links point at `/projects/<slug>`, so keep project slugs stable.
 
 ## Project structure
 

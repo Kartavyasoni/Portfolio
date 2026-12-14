@@ -12,6 +12,8 @@ export type TimelineEntry = {
   summary: string;
   /** Longer bullet list shown on the full About-page timeline. */
   highlights?: string[];
+  /** Tools named in the highlights, shown as chips on the About-page timeline. */
+  stack?: string[];
   /** Show in the compact home preview. */
   featured?: boolean;
 };
@@ -25,13 +27,14 @@ export const timeline: TimelineEntry[] = [
     summary:
       'Building claims-routing models and Generative AI tooling for insurance operations, with leakage-safe training data and human-in-the-loop validation.',
     highlights: [
-      'Built claims-reassignment training data from policy, loss, and customer-contact systems at ~150K claims/month, using only fields available at reassignment time to prevent leakage from downstream repair and payment records.',
-      'Engineered severity, documentation, dispute, and workload features, improving macro-averaged routing recall by 12% relative to the rules-based baseline on an out-of-time holdout.',
-      'Trained XGBoost and LightGBM models, using SHAP to explain route recommendations and identify claim characteristics influencing adjuster assignment.',
-      'Built an Azure OpenAI retrieval prototype that summarized claim notes and surfaced policy guidance, reducing median manual review time by 18%.',
-      'Created human-reviewed communication drafts with prompt templates, factual checks, and PII masking, keeping adjusters responsible for final customer messages.',
-      'Supported model validation and experiment tracking in Azure Machine Learning and MLflow, documenting performance, limitations, and reviewer approvals before controlled pilot testing.',
+      'Improved macro-averaged claims-routing recall by 12% relative to rules on an out-of-time holdout by engineering severity, documentation, dispute, and workload features.',
+      'Built reassignment training datasets covering ~150,000 claims per month from policy, loss, and customer-contact records. Used only fields available at rerouting to prevent leakage from later repairs and payments.',
+      'Cut median manual review time by 18% versus the existing workflow with an Azure OpenAI retrieval prototype that summarized claim notes and surfaced relevant policy guidance.',
+      'Tuned XGBoost and LightGBM classifiers and used SHAP to show reviewers which claim characteristics drove adjuster-assignment recommendations.',
+      'Improved consistency of draft customer messages with prompt templates, factual checks, and PII masking while keeping adjusters responsible for the final message.',
+      'Tracked experiments and registered models in Azure Machine Learning and MLflow. Documented results, limitations, and reviewer approvals ahead of controlled pilot testing.',
     ],
+    stack: ['XGBoost', 'LightGBM', 'SHAP', 'Azure OpenAI', 'Azure Machine Learning', 'MLflow'],
     featured: true,
   },
   {
@@ -50,13 +53,23 @@ export const timeline: TimelineEntry[] = [
     summary:
       'Built transaction-monitoring and fraud detection systems over card payments, lifting confirmed-fraud recall by 16% while cutting false-positive alerts by 13%.',
     highlights: [
-      'Built transaction-monitoring datasets from card payments, merchant activity, device signals, and account histories using PySpark and Spark SQL.',
-      'Investigated suspicious behavior through velocity checks, merchant clustering, and sequence analysis, helping analysts identify coordinated fraud patterns.',
-      'Prevented data leakage by excluding post-investigation fields, using out-of-time validation, and fitting preprocessing only within cross-validation folds.',
-      'Improved confirmed-fraud recall by 16% over the legacy rules baseline using Random Forest, Isolation Forest, class weighting, and threshold optimization.',
-      'Reduced false-positive alerts by 13% across three monthly review cycles using segment-specific decision thresholds.',
-      'Developed Power BI dashboards showing alert volumes, fraud trends, investigator outcomes, and model stability for weekly risk and operations reviews.',
-      'Operationalized batch scoring through Airflow, Docker, AWS, and REST APIs, enabling scheduled fraud detection and versioned releases.',
+      'Raised confirmed-fraud recall by 16% over legacy rules using Random Forest, Isolation Forest, class weighting, and threshold optimization.',
+      'Cut false-positive alerts by 13% versus the prior workflow across three monthly review cycles by tuning decision thresholds for each segment.',
+      'Built fraud-monitoring datasets in PySpark and Spark SQL from card payments, merchant activity, device signals, and account histories to support transaction-risk analysis.',
+      'Helped fraud analysts identify coordinated activity and emerging payment-risk patterns through velocity checks, merchant clustering, and transaction sequence analysis.',
+      'Prevented leakage by excluding post-investigation fields, validating on out-of-time data, and fitting preprocessing only within cross-validation folds.',
+      'Scheduled fraud batch scoring with Airflow, Docker, AWS, and REST APIs to support repeatable detection, versioned releases, and controlled production support.',
+      'Built Power BI dashboards for weekly reviews with risk and operations teams, tracking alert volumes, fraud trends, investigator outcomes, and model stability.',
+    ],
+    stack: [
+      'PySpark',
+      'Spark SQL',
+      'Random Forest',
+      'Isolation Forest',
+      'Apache Airflow',
+      'Docker',
+      'AWS',
+      'Power BI',
     ],
     featured: true,
   },

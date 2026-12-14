@@ -1,28 +1,30 @@
 ---
 title: 'Global Lens: Global Economic Progress Analysis'
-description: An analytics platform that ingests 1,000+ global development indicators and turns them into economic country profiles, GDP forecasts, and interactive scenario comparisons.
+description: An analytics platform that ingests 1,000+ global economic indicators and turns them into economic country profiles, backtested GDP forecasts, and interactive scenario comparisons.
 category: Data Science
 tags: [forecasting, clustering, analytics, dashboard]
 techStack: [Python, FastAPI, Scikit-learn, ARIMA, Streamlit, Docker]
 problem: >
-  Global development data is spread across thousands of indicators and slow APIs,
+  Global development data is spread across 1,000+ indicators and slow APIs,
   making it painful to compare countries, spot economic patterns, or project
   where an economy is heading without weeks of manual data wrangling.
 solution: >
   An end-to-end analytics platform: a Python and FastAPI ingestion pipeline with
   response caching, unsupervised clustering that groups countries into economic
-  profiles, ARIMA models that forecast GDP with rolling-window validation, and a
-  Dockerized Streamlit dashboard for interactive scenario comparison.
+  profiles, ARIMA GDP forecasts backtested with rolling windows against a
+  random-walk baseline, and a Dockerized Streamlit dashboard for interactive
+  scenario comparison.
 architecture: >
-  Python + FastAPI ingestion pipeline pulls 1,000+ global indicators → response
+  Python + FastAPI ingestion pipeline pulls 1,000+ global economic indicators → response
   caching cuts median API latency by 60% → PCA + K-Means group countries into
-  five economic profiles → ARIMA models with rolling-window validation forecast
-  GDP → a Dockerized Streamlit dashboard exposes scenario controls for comparing
-  countries, indicators, forecasts, and cluster profiles.
+  five economic profiles → ARIMA GDP forecasts backtested with rolling windows,
+  MAPE compared by country group against a random-walk baseline → a Dockerized
+  Streamlit dashboard exposes scenario controls for comparing countries,
+  indicators, GDP forecasts, and cluster profiles.
 results:
   - Reduced median API latency by 60% versus uncached requests with a response caching layer
   - Grouped countries into five economic profiles using PCA and K-Means for cross-region comparison
-  - Reduced GDP forecast MAPE by 12% relative to a historical-average baseline
+  - Backtested ARIMA GDP forecasts against a random-walk baseline by country group, documenting weaker results in volatile economies
   - Deployed a Dockerized Streamlit dashboard with interactive scenario controls
 github: https://github.com/Kartavyasoni
 featured: true
@@ -39,7 +41,7 @@ asking "what if?".
 
 ## Ingestion that stays fast
 
-A **Python and FastAPI** pipeline ingests **1,000+ global indicators**. The
+A **Python and FastAPI** pipeline ingests **1,000+ global economic indicators**. The
 bottleneck wasn't modeling — it was waiting on upstream APIs, so I added a
 response caching layer that **cut median API latency by 60%**, which is what made
 interactive exploration feel instant instead of sluggish.
@@ -49,11 +51,12 @@ interactive exploration feel instant instead of sluggish.
 - **PCA + K-Means** reduced dozens of correlated indicators into a handful of
   components and grouped countries into **five economic profiles**, enabling
   comparisons across regions, income levels, and long-term development patterns.
-- **ARIMA** models with **rolling-window validation** reduced GDP forecast
-  **MAPE by 12%** against a historical-average baseline across evaluated periods.
+- **ARIMA** GDP forecasts were **backtested with rolling windows**, comparing
+  **MAPE by country group against a random-walk baseline**. Results were weaker
+  in **volatile economies**, and that is documented alongside the rest.
 
 ## Delivery
 
 The whole thing ships as a **Dockerized Streamlit dashboard** with scenario
-controls, so a user can compare countries, indicators, forecasts, and cluster
+controls, so a user can compare countries, indicators, GDP forecasts, and cluster
 profiles through one interactive interface — no notebook required.

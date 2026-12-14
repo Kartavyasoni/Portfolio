@@ -7,14 +7,15 @@ export const site = {
   name: 'Kartavya Soni',
   // Short brand mark used in the nav / logo.
   brand: 'KS',
-  role: 'Data Scientist · AI & ML',
+  // Mirrors the headline on the resume.
+  role: 'Data Scientist · Claims, Fraud & Risk Modeling',
   headline: 'Transforming Raw Data into Production-Ready Intelligence',
   subheadline:
     'Data Scientist with 3 years of experience across insurance and financial services — building predictive models, Generative AI solutions, and responsible ML systems that improve real operational decisions.',
   description:
     'Personal portfolio of Kartavya Soni — Data Scientist with 3 years of experience in insurance and financial services, building predictive models, Generative AI solutions, and responsible ML systems.',
   url: 'https://kartavyasoni.vercel.app',
-  email: 'kartavya.soni.369@gmail.com',
+  email: 'kartavyasoni893@gmail.com',
   phone: '(561) 463-4353',
   location: 'Florida, USA',
   // Served from /public — update this path if you rename the file.

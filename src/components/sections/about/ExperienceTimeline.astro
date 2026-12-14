@@ -52,6 +52,18 @@ const kindStyles: Record<TimelineKind, { dot: string; label: string }> = {
                 ))}
               </ul>
             )}
+            {entry.stack && (
+              <ul
+                class="mt-5 flex max-w-2xl flex-wrap gap-1.5"
+                aria-label={`Tools used as ${entry.title}, ${entry.org}`}
+              >
+                {entry.stack.map((tool) => (
+                  <li class="rounded-md bg-surface-3 px-2 py-1 font-mono text-[11px] text-faint">
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         );
       })

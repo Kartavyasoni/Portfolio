@@ -2,6 +2,11 @@
 import Section from '@/components/ui/Section.astro';
 import GlowCard from '@/components/ui/GlowCard.astro';
 import { skillGroups } from '@/data/skills';
+
+// With an odd number of groups the last card spans the full row on wide
+// screens instead of sitting alone next to an empty cell.
+const lastIndex = skillGroups.length - 1;
+const spanLast = skillGroups.length % 2 === 1;
 ---
 
 <Section
@@ -12,8 +17,8 @@ import { skillGroups } from '@/data/skills';
 >
   <div class="mt-14 grid gap-5 lg:grid-cols-2">
     {
-      skillGroups.map((group) => (
-        <div data-reveal>
+      skillGroups.map((group, i) => (
+        <div data-reveal class:list={[spanLast && i === lastIndex && 'lg:col-span-2']}>
           <GlowCard class="h-full" accentHover>
             <h3 class="text-lg font-semibold">{group.title}</h3>
             <p class="mt-1 text-sm text-muted">{group.caption}</p>
