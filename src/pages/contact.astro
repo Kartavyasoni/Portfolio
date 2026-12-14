@@ -39,8 +39,10 @@ const methods = [
   <section class="pb-24">
     <Container>
       <div class="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
-        <!-- Left: methods + closing -->
-        <div class="flex flex-col gap-4" data-reveal>
+        <!-- Left: methods + closing. min-w-0 lets the grid column shrink so
+             long values (the LinkedIn URL) truncate instead of widening the
+             page on narrow phones. -->
+        <div class="flex min-w-0 flex-col gap-4" data-reveal>
           <h2 class="sr-only">Ways to reach me</h2>
           {
             methods.map((m) => (
@@ -80,7 +82,7 @@ const methods = [
         </div>
 
         <!-- Right: form -->
-        <div data-reveal>
+        <div class="min-w-0" data-reveal>
           <GlowCard noLift class="relative">
             <h2 class="kicker font-normal">Send a message</h2>
             <p class="mt-2 mb-6 text-sm text-muted">

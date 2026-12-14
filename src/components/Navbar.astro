@@ -52,7 +52,9 @@ const isActive = (href: string) =>
             name="download"
             class="size-4 transition-transform duration-300 group-hover/btn:translate-y-0.5"
           />
-          Resume
+          {/* Icon-only below 360px so the capsule (and the menu button) fit
+              on the narrowest phones; the label stays for screen readers. */}
+          <span class="max-[359px]:sr-only">Resume</span>
         </a>
 
         <button
