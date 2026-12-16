@@ -15,8 +15,8 @@ export const site = {
   description:
     'Personal portfolio of Kartavya Soni — Data Scientist with 3 years of experience in insurance and financial services, building predictive models, Generative AI solutions, and responsible ML systems.',
   url: 'https://kartavyasoni.vercel.app',
-  email: 'kartavyasoni893@gmail.com',
-  phone: '(561) 463-4353',
+  email: 'kartavyasoni37@gmail.com',
+  phone: '+1 (561) 291-6311',
   location: 'Florida, USA',
   // Served from /public — update this path if you rename the file.
   resume: '/Kartavya_Soni_Resume.pdf',
